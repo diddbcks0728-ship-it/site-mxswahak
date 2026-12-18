@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바로가기</title>
+<meta name="claude:search" content="가운데에 유리처럼 비치는 버튼 하나만 있는 바로가기 페이지입니다. 버튼을 누르면 삼성 인터넷 브라우저로 연결된 사이트가 열립니다. 진주빛 파스텔 배경 위에 반투명한 리퀴드 글래스 버튼을 얹은 미니멀한 런처입니다.">
+<style>
+/* layout: 진주빛 배경 위 중앙에 유리 버튼 하나 (Pearl) */
+:root{
+  --bg:#f3f1f6;
+  --ink:#3a3f55;
+  --pink:#f6d6e6;
+  --lilac:#d9d3f5;
+  --mint:#cfeee6;
+  --sky:#cfe3f7;
+  --font:"Jua","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  color:var(--ink);font-family:var(--font);-webkit-tap-highlight-color:transparent;
+  background:
+    radial-gradient(60% 45% at 12% 10%,var(--pink) 0%,transparent 70%),
+    radial-gradient(55% 45% at 90% 18%,var(--sky) 0%,transparent 70%),
+    radial-gradient(60% 50% at 80% 92%,var(--lilac) 0%,transparent 70%),
+    radial-gradient(55% 45% at 10% 88%,var(--mint) 0%,transparent 70%),
+    var(--bg);
+  background-attachment:fixed;
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+
+
+
+
+
+
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("app-sw.js").catch(function(){});</script>
+</head>
+<body>
+<style>
+.page{
+  height:100%;display:flex;align-items:center;justify-content:center;
+  padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));
+}
+.go{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,16px);
+  width:min(100%,340px);height:min(50%,360px);min-height:200px;
+  border-radius:clamp(36px,9vw,52px);
+  text-decoration:none;color:var(--ink);
+  background:linear-gradient(160deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.28) 100%);
+  -webkit-backdrop-filter:blur(26px) saturate(180%);
+  backdrop-filter:blur(26px) saturate(180%);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:
+    0 22px 50px -20px rgba(90,80,140,.35),
+    0 2px 0 rgba(255,255,255,.9) inset,
+    0 -10px 24px rgba(255,255,255,.35) inset;
+  transition:transform .15s ease,box-shadow .15s ease;
+  touch-action:manipulation;
+}
+.go::before{
+  content:"";position:absolute;left:8%;right:8%;top:0;height:42%;
+  background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0));
+  border-radius:0 0 50% 50%/0 0 100% 100%;opacity:.55;pointer-events:none;
+}
+.go:active{transform:scale(.96);box-shadow:0 12px 30px -16px rgba(90,80,140,.4),0 2px 0 rgba(255,255,255,.9) inset}
+.go:focus-visible{outline:4px solid rgba(90,80,140,.55);outline-offset:6px}
+.go svg{position:relative;width:clamp(48px,14vw,72px);height:clamp(48px,14vw,72px)}
+.go span{position:relative;font-size:clamp(30px,9vw,48px);line-height:1;letter-spacing:-.02em}
+</style>
+<div class="page">
+  <a id="go" class="go" href="intent://www.instagram.com/#Intent;scheme=https;package=com.sec.android.app.sbrowser;S.browser_fallback_url=https%3A%2F%2Fwww.instagram.com%2F;end" target="_top" rel="noopener" aria-label="열기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7 17 17 7"/>
+      <path d="M8 7h9v9"/>
+    </svg>
+    <span>열기</span>
+  </a>
+</div>
+</body>
+</html>
